@@ -1,7 +1,7 @@
 ---
 layout: null
 title: Domain verification walkthrough
-permalink: /idp-domain-verification-animation.html
+permalink: /add-domain.html
 ---
 <html lang="en">
 <head>
