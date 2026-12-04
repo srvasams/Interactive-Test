@@ -19,10 +19,18 @@
     .step-button:focus-visible { outline: 3px solid color-mix(in srgb, Highlight 65%, CanvasText); outline-offset: 2px; }
     .panel[hidden] { display: none; }
     .panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 300px); align-items: start; gap: 20px; }
+    .panel:not([hidden]) { animation: step-panel-enter 220ms ease-out both; }
     .panel h3 { margin: 0 0 8px; font-size: 1.05rem; }
     .panel p { margin: 0 0 10px; }
     .panel img { display: block; width: 100%; height: auto; max-width: 300px; justify-self: end; }
     .note { padding-left: 12px; border-left: 3px solid color-mix(in srgb, Highlight 70%, CanvasText); }
+    @keyframes step-panel-enter {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .panel:not([hidden]) { animation: none; }
+    }
     @media (max-width: 600px) {
       body { padding: 16px; }
       .steps { gap: 5px; }
