@@ -13,7 +13,7 @@
     .subtitle { margin: 0 0 20px; color: color-mix(in srgb, CanvasText 72%, Canvas); }
     .flow { width: 100%; }
     .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
-    .step-button { appearance: none; min-height: 3.5rem; border: 1px solid color-mix(in srgb, CanvasText 30%, Canvas); background: transparent; color: inherit; border-radius: 6px; padding: 10px 12px; font: inherit; font-weight: 600; text-align: center; cursor: pointer; }
+    .step-button { appearance: none; min-width: 0; min-height: 3.5rem; border: 1px solid color-mix(in srgb, CanvasText 30%, Canvas); background: transparent; color: inherit; border-radius: 6px; padding: 10px 8px; font: inherit; font-size: .88rem; font-weight: 600; line-height: 1.2; text-align: center; white-space: normal; overflow-wrap: anywhere; cursor: pointer; }
     .step-button:hover { background: color-mix(in srgb, Highlight 12%, Canvas); }
     .step-button[aria-selected="true"] { background: Highlight; color: HighlightText; border-color: Highlight; }
     .step-button:focus-visible { outline: 3px solid color-mix(in srgb, Highlight 65%, CanvasText); outline-offset: 2px; }
@@ -26,7 +26,7 @@
     @media (max-width: 600px) {
       body { padding: 16px; }
       .steps { gap: 5px; }
-      .step-button { padding: 8px 5px; font-size: .9rem; }
+      .step-button { padding: 7px 4px; font-size: .76rem; }
       .panel { grid-template-columns: minmax(0, 1fr); }
       .panel img { justify-self: start; }
     }
