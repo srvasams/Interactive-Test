@@ -25,7 +25,7 @@ permalink: /idp-domain-verification-animation.html
     .demo { overflow: hidden; border: 1px solid #d4dce8; border-radius: 14px; background: white; box-shadow: 0 12px 36px #152c4b12; }
     .demo-header { display: flex; align-items: center; gap: 10px; min-height: 54px; padding: 12px 18px; border-bottom: 1px solid #e2e8f0; font-weight: 650; }
     .brand-mark { display: grid; width: 26px; height: 26px; place-items: center; border-radius: 7px; color: white; background: #0875c9; font-size: .78rem; }
-    .workspace { min-height: 340px; padding: 30px clamp(18px, 5vw, 54px); background: linear-gradient(135deg, #f9fbfe, #edf4fb); }
+    .workspace { position: relative; min-height: 340px; padding: 30px clamp(18px, 5vw, 54px); background: linear-gradient(135deg, #f9fbfe, #edf4fb); }
     .crumb { margin-bottom: 8px; color: #627187; font-size: .82rem; }
     .workspace h2 { margin: 0 0 18px; font-size: 1.25rem; }
     .domain-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; border: 1px solid #dae2ec; border-radius: 10px; background: #fff; }
@@ -50,7 +50,7 @@ permalink: /idp-domain-verification-animation.html
     .primary { padding: 9px 14px; border: 0; border-radius: 6px; color: white; background: #0875c9; font-weight: 650; }
     .primary:disabled { opacity: .5; cursor: default; }
     button:focus-visible { outline: 3px solid #0b78d0; outline-offset: 3px; }
-    .stage { display: none; }
+    .stage { position: absolute; inset: 0; display: none; }
     .stage.active { display: block; animation: reveal 420ms ease-out both; }
     @keyframes reveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     .token-callout { display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center; margin-top: 14px; padding: 13px; border: 1px solid #cae2f5; border-radius: 8px; background: #f1f8fe; }
