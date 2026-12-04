@@ -261,6 +261,19 @@ permalink: /add-domain.html
         audioStatus.textContent = message;
       }
 
+      function chooseNarrationVoice() {
+        const voices = speech?.getVoices() ?? [];
+        const englishVoices = voices.filter(voice => /^en([_-]|$)/i.test(voice.lang));
+        const availableVoices = englishVoices.length ? englishVoices : voices;
+        const namedFemaleVoice = /\b(ava|aria|allison|amy|emma|hazel|ivy|jenny|joanna|karen|kendra|kimberly|libby|moira|natasha|salli|serena|susan|tessa|victoria|zira)\b|female|woman/i;
+
+        return availableVoices.find(voice => /\bsamantha\b/i.test(voice.name))
+          || availableVoices.find(voice => namedFemaleVoice.test(voice.name))
+          || availableVoices.find(voice => /^en-US$/i.test(voice.lang))
+          || availableVoices[0]
+          || null;
+      }
+
       readAloudButton.addEventListener('click', () => {
         if (!speech || !('SpeechSynthesisUtterance' in window)) {
           audioStatus.textContent = 'Text-to-speech is not available in this browser.';
@@ -283,6 +296,7 @@ permalink: /add-domain.html
 
         narration = new SpeechSynthesisUtterance(document.querySelector('.documentation').innerText.replace(/\s+/g, ' ').trim());
         narration.lang = 'en-US';
+        narration.voice = chooseNarrationVoice();
         narration.onend = () => {
           narration = null;
           resetNarration('Narration finished.');
