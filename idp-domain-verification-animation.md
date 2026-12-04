@@ -3,7 +3,6 @@ layout: null
 title: Domain verification walkthrough
 permalink: /idp-domain-verification-animation.html
 ---
-<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -98,8 +97,8 @@ permalink: /idp-domain-verification-animation.html
               <p class="modal-sub">Enter the domain to use for identity-provider routing.</p>
               <div class="progress" aria-hidden="true"><span class="on"></span><span></span></div>
               <label>Domain name</label>
-              <div class="field" aria-live="polite"><span class="typed-domain"></span><span class="typing" aria-hidden="true"></span></div>
-              <div class="modal-actions"><button class="text-button" type="button" tabindex="-1">Cancel</button><button class="primary" type="button" disabled>Add domain</button></div>
+              <div class="field" aria-live="polite"><span class="typed-domain">demo.example.com</span><span class="typing" aria-hidden="true"></span></div>
+              <div class="modal-actions"><button class="text-button" type="button" tabindex="-1">Cancel</button><button class="primary" type="button">Add domain</button></div>
             </div>
           </div>
         </div>
@@ -187,10 +186,14 @@ permalink: /idp-domain-verification-animation.html
         timer = window.setInterval(() => setStage((stageIndex + 1) % stages.length), intervalMs);
         typed = 0;
         document.querySelector('.typed-domain').textContent = '';
+        document.querySelector('.stage[data-stage="0"] .primary').disabled = true;
         typingTimer = window.setInterval(() => {
           typed += 1;
           document.querySelector('.typed-domain').textContent = domain.slice(0, typed);
-          if (typed >= domain.length) window.clearInterval(typingTimer);
+          if (typed >= domain.length) {
+            window.clearInterval(typingTimer);
+            document.querySelector('.stage[data-stage="0"] .primary').disabled = false;
+          }
         }, 100);
       }
 
