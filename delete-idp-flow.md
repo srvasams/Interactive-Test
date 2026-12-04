@@ -1,30 +1,36 @@
-# Delete an Identity Provider
+# Delete an identity provider
 
-Use the expandable process steps below to remove an identity provider (IdP) and prepare affected users for their next sign-in.
+Delete an identity provider (IdP) when it is no longer needed for sign-in. Deletion takes effect immediately, so users who rely on the IdP can no longer use it for single sign-on (SSO).
 
-[Open the updated HTML flow](delete-idp-flow.html)
+## Before you begin
 
-## Process steps
+- Remove the IdP’s group mappings.
+- Unlink the IdP from any external organizations.
+- If you also plan to remove the associated domain, delete the IdP first.
+
+## Deletion process
+
+Follow the steps in order. Expand a step to view its instructions.
 
 <details>
 <summary><strong>1. Clear active dependencies</strong></summary>
 
-Go to **Platform Administration → Identity Providers**. Remove the IdP’s group mappings and unlink it from external organizations before deletion.
+In Security Cloud Control, go to **Platform Administration → Identity Providers**. Open the IdP’s options, remove its group mappings, and unlink it from any external organizations. The IdP must have no active dependencies before you can delete it.
 
 </details>
 
 <details>
-<summary><strong>2. Review and confirm IdP deletion</strong></summary>
+<summary><strong>2. Review and confirm deletion</strong></summary>
 
-Open the IdP’s more options menu and choose **Delete**. Review the warning, select the acknowledgment, and confirm. Deletion immediately affects sign-ins for users who rely on the IdP.
+Open the IdP’s options and select **Delete**. Review the confirmation message, select the acknowledgment checkbox, and select **Delete** to confirm.
 
-**Associated domain:** Delete the IdP before removing its associated domain.
+Deletion cannot be undone and immediately stops SSO sign-in through this IdP. If you also plan to remove the associated domain, delete the IdP before removing the domain.
 
 </details>
 
 <details>
 <summary><strong>3. Help affected users sign in</strong></summary>
 
-At their next login, users in the affected email domain can choose **Forgot password?** and reset their password. They may also need to set up MFA.
+Users who signed in through the deleted IdP can select **Forgot password?** on the Cisco Security Cloud sign-in page to reset their passwords before signing in again. They may also need to set up multifactor authentication (MFA) again.
 
 </details>
