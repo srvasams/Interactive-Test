@@ -64,6 +64,13 @@ permalink: /add-domain.html
     .control-button:hover { background: #f4f8fc; }
     .control-hint { margin-left: auto; color: #66748a; font-size: .78rem; }
     .source-note { margin: 10px 2px 0; color: #69778a; font-size: .76rem; }
+    .documentation { margin-top: 24px; padding: clamp(18px, 4vw, 30px); border: 1px solid #d4dce8; border-radius: 14px; background: #fff; }
+    .documentation h2 { margin: 0 0 10px; font-size: 1.25rem; }
+    .documentation h3 { margin: 22px 0 8px; font-size: 1rem; }
+    .documentation p { color: #485568; line-height: 1.55; }
+    .documentation ol, .documentation ul { padding-left: 1.3rem; color: #35445a; line-height: 1.55; }
+    .documentation li { margin-bottom: 10px; padding-left: 3px; }
+    .note { margin: 14px 0; padding: 12px 14px; border-left: 4px solid #0875c9; border-radius: 0 8px 8px 0; background: #f1f8fe; color: #35445a; }
     @media (max-width: 560px) {
       body { padding: 22px 12px; }
       .workspace { min-height: 365px; padding: 22px 14px; }
@@ -140,6 +147,31 @@ permalink: /add-domain.html
       </div>
     </section>
     <p class="source-note">Animated recreation of the domain setup shown in the Vidcast segment from 13:40 to 14:00. The domain and verification token are examples.</p>
+
+    <section class="documentation" aria-labelledby="verification-steps">
+      <h2 id="verification-steps">Claim and verify a domain</h2>
+      <p>Before you begin, make sure you can add DNS records at your domain registrar.</p>
+      <ol>
+        <li>From the Security Cloud Control Home page, select <strong>Platform Management</strong>.</li>
+        <li>Select <strong>Platform Management &gt; Auth Config &gt; Domains</strong>.</li>
+        <li>On the Domains page, select <strong>+ Add domain</strong>.</li>
+        <li>Enter the domain to claim, then select <strong>Next</strong>.</li>
+        <li>After selecting <strong>Add domain</strong>, navigate to your DNS host and create a TXT record. Enter the root domain or subdomain in <strong>Record name</strong>, and the DNS verification token in <strong>Value</strong>.</li>
+        <li>Save the DNS record and allow time for it to propagate.</li>
+        <li>Return to the Add New Domain page and select <strong>Verify</strong>. After verification succeeds, you can remove the TXT record.</li>
+      </ol>
+
+      <h3>If verification fails</h3>
+      <ul>
+        <li>Wait longer for the DNS record to propagate.</li>
+        <li>Check that the record type, name, and value match the details shown in Security Cloud Control.</li>
+      </ul>
+
+      <p class="note"><strong>Domain limit:</strong> Security Cloud Control currently supports verifying one domain. New organizations can create more than one domain. For help verifying multiple domains, contact Cisco Technical Assistance Center (TAC).</p>
+
+      <h3>What to do next</h3>
+      <p>Integrate an identity provider with Security Cloud Sign On, and reset passwords and MFA settings for users in the claimed domain.</p>
+    </section>
   </main>
 
   <script>
