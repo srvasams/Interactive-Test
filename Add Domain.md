@@ -59,10 +59,13 @@ permalink: /add-domain.html
     .token-badge { color: #0866ad; font-size: 1.2rem; }
     .next-step { margin: 14px 0 0; color: #526176; font-size: .85rem; }
     .stage-label { min-height: 24px; margin: 18px 0 0; color: #42536a; font-size: .88rem; font-weight: 650; }
-    .controls { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-top: 1px solid #e2e8f0; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 14px 18px; border-top: 1px solid #e2e8f0; }
+    .control-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .audio-controls { margin-left: 8px; padding-left: 16px; border-left: 1px solid #e2e8f0; }
     .control-button { padding: 8px 12px; border: 1px solid #b8c5d5; border-radius: 7px; color: #18324f; background: white; font-size: .88rem; font-weight: 650; }
     .control-button:hover { background: #f4f8fc; }
     .control-hint { margin-left: auto; color: #66748a; font-size: .78rem; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
     .source-note { margin: 10px 2px 0; color: #69778a; font-size: .76rem; }
     .documentation { margin-top: 24px; padding: clamp(18px, 4vw, 30px); border: 1px solid #d4dce8; border-radius: 14px; background: #fff; }
     .documentation h2 { margin: 0 0 10px; font-size: 1.25rem; }
@@ -76,6 +79,7 @@ permalink: /add-domain.html
       .workspace { min-height: 365px; padding: 22px 14px; }
       .token-callout { grid-template-columns: 1fr; }
       .control-hint { display: none; }
+      .audio-controls { margin-left: 0; padding-left: 0; border-left: 0; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
@@ -141,9 +145,16 @@ permalink: /add-domain.html
         </div>
       </div>
       <div class="controls">
-        <button class="control-button" id="play-pause" type="button" aria-pressed="false">Play animation</button>
-        <button class="control-button" id="replay" type="button">Replay</button>
+        <div class="control-group" aria-label="Animation controls">
+          <button class="control-button" id="play-pause" type="button" aria-pressed="false">Play animation</button>
+          <button class="control-button" id="replay" type="button">Replay</button>
+        </div>
+        <div class="control-group audio-controls" aria-label="Narration controls">
+          <button class="control-button" id="read-aloud" type="button" aria-pressed="false">Read instructions aloud</button>
+          <button class="control-button" id="stop-audio" type="button" disabled>Stop narration</button>
+        </div>
         <span class="control-hint" id="status" aria-live="polite">Animation paused</span>
+        <span class="visually-hidden" id="audio-status" aria-live="polite"></span>
       </div>
     </section>
     <p class="source-note">Animated recreation of the domain setup shown in the Vidcast segment from 13:40 to 14:00. The domain and verification token are examples.</p>
@@ -180,12 +191,17 @@ permalink: /add-domain.html
       const playButton = document.getElementById('play-pause');
       const replayButton = document.getElementById('replay');
       const status = document.getElementById('status');
+      const readAloudButton = document.getElementById('read-aloud');
+      const stopAudioButton = document.getElementById('stop-audio');
+      const audioStatus = document.getElementById('audio-status');
+      const speech = 'speechSynthesis' in window ? window.speechSynthesis : null;
       const domain = 'demo.example.com';
       const intervalMs = 4200;
       let stageIndex = 0;
       let timer = null;
       let typingTimer = null;
       let typed = 0;
+      let narration = null;
 
       function setStage(index) {
         stageIndex = index;
@@ -236,6 +252,56 @@ permalink: /add-domain.html
         document.querySelector('.typed-domain').textContent = '';
         setStage(0);
         play();
+      });
+
+      function resetNarration(message) {
+        readAloudButton.textContent = 'Read instructions aloud';
+        readAloudButton.setAttribute('aria-pressed', 'false');
+        stopAudioButton.disabled = true;
+        audioStatus.textContent = message;
+      }
+
+      readAloudButton.addEventListener('click', () => {
+        if (!speech || !('SpeechSynthesisUtterance' in window)) {
+          audioStatus.textContent = 'Text-to-speech is not available in this browser.';
+          return;
+        }
+        if (speech.speaking && speech.paused) {
+          speech.resume();
+          readAloudButton.textContent = 'Pause narration';
+          readAloudButton.setAttribute('aria-pressed', 'true');
+          audioStatus.textContent = 'Narration resumed.';
+          return;
+        }
+        if (speech.speaking) {
+          speech.pause();
+          readAloudButton.textContent = 'Resume narration';
+          readAloudButton.setAttribute('aria-pressed', 'false');
+          audioStatus.textContent = 'Narration paused.';
+          return;
+        }
+
+        narration = new SpeechSynthesisUtterance(document.querySelector('.documentation').innerText.replace(/\s+/g, ' ').trim());
+        narration.lang = 'en-US';
+        narration.onend = () => {
+          narration = null;
+          resetNarration('Narration finished.');
+        };
+        narration.onerror = (event) => {
+          narration = null;
+          resetNarration(event.error === 'canceled' ? 'Narration stopped.' : 'Narration could not be played.');
+        };
+        readAloudButton.textContent = 'Pause narration';
+        readAloudButton.setAttribute('aria-pressed', 'true');
+        stopAudioButton.disabled = false;
+        audioStatus.textContent = 'Reading the instructions aloud.';
+        speech.speak(narration);
+      });
+
+      stopAudioButton.addEventListener('click', () => {
+        narration = null;
+        speech?.cancel();
+        resetNarration('Narration stopped.');
       });
     })();
   </script>
